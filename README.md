@@ -1,2 +1,2 @@
-# jenlipscomb.github.io
+# jenmcdaniel.github.io
 Home
