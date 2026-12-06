@@ -7,148 +7,394 @@
 <meta name="description" content="Jen McDaniel: data analyst portfolio. SQL, Excel, Tableau and Python projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbf6ef;
-    --card: #ffffff;
-    --ink: #2f2622;
-    --muted: #6e615a;
-    --accent: #c4623f;
-    --accent-soft: #f6e3d8;
-    --sea: #1f8fb3;
-    --line: #ecdfd2;
+    --bg: #e6e9ed;        /* light cool gray */
+    --card: #f9fafb;
+    --ink: #1b2a41;       /* navy */
+    --muted: #44505f;
+    --accent: #8a0f14;    /* blood red */
+    --accent-dark: #6a0a0e;
+    --accent-soft: #ead3d4;
+    --sea: #0b6468;       /* teal */
+    --sea-soft: #d3e6e6;
+    --line: #ccd2d9;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--ink);
     font: 17px/1.65 "Nunito Sans", system-ui, sans-serif;
   }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.2; margin: 0 0 .4em; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.2; margin: 0 0 .4em; color: var(--ink); }
   a { color: var(--accent); }
+  .red { color: var(--accent); }
+  .teal { color: var(--sea); }
+  strong.hl { color: var(--sea); font-weight: 800; }
 
-  nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+  /* Navigation */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(230, 233, 237, .92); backdrop-filter: blur(6px); border-bottom: 1px solid transparent; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
   nav .name { font-family: "Fraunces", serif; font-weight: 650; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
-  nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
-  nav ul a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav ul a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: .95rem; }
   nav ul a:hover { color: var(--accent); }
 
-  .hero { padding: 56px 0 64px; }
-  .eyebrow { color: var(--sea); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
-  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 650; }
-  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 620px; }
+  /* Section labels: outlined pill, like the "Data Analyst Portfolio" tag */
+  .pill { display: inline-block; color: var(--sea); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; border: 2px solid var(--sea); border-radius: 999px; padding: 5px 14px; margin-bottom: 18px; }
+  .pill b { color: var(--ink); }
+
+  /* Buttons */
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
   .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; }
   .btn.primary { background: var(--accent); color: #fff; }
-  .btn.primary:hover { background: #a94f30; }
+  .btn.primary:hover { background: var(--accent-dark); }
   .btn.ghost { border: 2px solid var(--accent); color: var(--accent); }
   .btn.ghost:hover { background: var(--accent-soft); }
+  .btn.navy { border: 2px solid var(--ink); color: var(--ink); }
+  .btn.navy:hover { background: var(--ink); color: #fff; }
+  .btn.soon { border: 2px dashed var(--line); color: var(--muted); cursor: default; }
 
-  section { padding: 56px 0; border-top: 1px solid var(--line); }
-  section h2 { font-size: 1.9rem; }
-  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
-  .skills li { background: var(--accent-soft); color: #8a3f24; padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .9rem; }
+  /* Hero */
+  .hero { padding: 56px 0 72px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 650; }
+  .hero p { font-size: 1.15rem; color: var(--muted); max-width: 620px; }
 
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; box-shadow: 0 2px 10px rgba(80, 50, 30, .05); }
-  .card h3 { font-size: 1.25rem; }
-  .card p { color: var(--muted); margin: 0 0 14px; }
-  .tags { font-size: .85rem; color: var(--sea); font-weight: 700; }
-  .status { display: inline-block; font-size: .75rem; font-weight: 700; background: #eef7fa; color: var(--sea); padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  /* Photo with layered frame: navy ring, teal fill, head breaking out the top */
+  .portrait { position: relative; width: 320px; aspect-ratio: 484 / 604; }
+  .portrait .ring { position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+  .portrait .ring::before { content: ""; position: absolute; inset: 2.25%; border-radius: 50%; background: var(--sea); }
+  .portrait .dot { position: absolute; width: 11%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); border: 4px solid var(--bg); left: 9%; bottom: 7%; z-index: 2; }
+  .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: polygon(91.35% 0.00%, 91.35% 40.80%, 92.92% 43.16%, 94.27% 45.60%, 95.41% 48.11%, 96.33% 50.68%, 97.02% 53.29%, 97.49% 55.93%, 97.72% 58.60%, 97.72% 61.27%, 97.49% 63.93%, 97.02% 66.58%, 96.33% 69.19%, 95.41% 71.76%, 94.27% 74.27%, 92.92% 76.71%, 91.35% 79.07%, 89.59% 81.33%, 87.63% 83.49%, 85.49% 85.54%, 83.17% 87.46%, 80.69% 89.25%, 78.07% 90.89%, 75.30% 92.38%, 72.42% 93.72%, 69.42% 94.89%, 66.33% 95.89%, 63.16% 96.71%, 59.93% 97.36%, 56.65% 97.82%, 53.33% 98.10%, 50.00% 98.20%, 46.67% 98.10%, 43.35% 97.82%, 40.07% 97.36%, 36.84% 96.71%, 33.67% 95.89%, 30.58% 94.89%, 27.58% 93.72%, 24.70% 92.38%, 21.93% 90.89%, 19.31% 89.25%, 16.83% 87.46%, 14.51% 85.54%, 12.37% 83.49%, 10.41% 81.33%, 8.65% 79.07%, 7.08% 76.71%, 5.73% 74.27%, 4.59% 71.76%, 3.67% 69.19%, 2.98% 66.58%, 2.51% 63.93%, 2.28% 61.27%, 2.28% 58.60%, 2.51% 55.93%, 2.98% 53.29%, 3.67% 50.68%, 4.59% 48.11%, 5.73% 45.60%, 7.08% 43.16%, 8.65% 40.80%, 8.65% 0.00%); z-index: 1; }
 
-  .contact p { color: var(--muted); max-width: 560px; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); scroll-margin-top: 60px; }
+  section h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: center; }
+  .about .hello { font-size: clamp(2.6rem, 7vw, 4rem); text-align: right; margin: 0; }
+  .about p { margin: 0 0 14px; }
+
+  /* Skills: four columns with dividers */
+  .skills { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+  .skills .col { padding: 0 24px; border-left: 2px solid var(--line); }
+  .skills .col:first-child { padding-left: 0; border-left: 0; }
+  .skills h3 { font-size: 1.3rem; margin-bottom: 18px; }
+  .skills h3 span { display: block; color: var(--sea); }
+  .skill { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-weight: 700; }
+  .badge { flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .8rem; letter-spacing: .02em; }
+  .badge.n { background: var(--ink); } .badge.t { background: var(--sea); } .badge.r { background: var(--accent); }
+  .skills ul { margin: 0; padding-left: 18px; }
+  .skills li { margin-bottom: 6px; }
+
+  /* Experience */
+  .timeline { display: grid; gap: 18px; margin-top: 8px; }
+  .job { display: grid; grid-template-columns: 56px 1fr; gap: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .job .badge { width: 56px; height: 56px; flex: none; font-size: 1.3rem; }
+  .job h3 { font-size: 1.2rem; margin: 0; }
+  .job .when { color: var(--accent); font-weight: 700; font-size: .9rem; }
+  .job p { color: var(--muted); margin: 6px 0 0; }
+
+  /* Projects slider */
+  .slider-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .arrows { display: flex; gap: 10px; }
+  .arrows button { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--ink); background: transparent; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+  .arrows button:hover { background: var(--ink); color: #fff; }
+  .slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; gap: 24px; margin-top: 20px; padding-bottom: 6px; scrollbar-width: none; }
+  .slider::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1.1fr 1fr; }
+  .visual { background: var(--ink); color: #fff; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; min-height: 340px; position: relative; }
+  .visual .num { font-family: "Fraunces", serif; font-size: 4.5rem; font-weight: 650; line-height: 1; color: #fff; }
+  .visual .ptitle { font-family: "Fraunces", serif; font-size: 1.6rem; line-height: 1.2; color: #fff; max-width: 90%; }
+  .visual .bars { display: flex; align-items: end; gap: 10px; height: 90px; }
+  .visual .bars i { flex: 1; border-radius: 6px 6px 0 0; background: var(--sea); }
+  .visual .bars i:nth-child(3n) { background: var(--accent); }
+  .visual .bars i:nth-child(4n) { background: #8b97a8; }
+  .visual .note { position: absolute; top: 30px; right: 30px; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #c9d3de; }
+  .details { padding: 30px; display: flex; flex-direction: column; }
+  .status { align-self: start; font-size: .75rem; font-weight: 800; background: var(--sea-soft); color: var(--sea); padding: 3px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .details h3 { font-size: 1.45rem; }
+  .details p { color: var(--muted); margin: 0 0 16px; }
+  .meta { font-size: .95rem; margin: 0 0 4px; }
+  .meta b { color: var(--accent); }
+  .details .buttons { margin-top: auto; padding-top: 18px; }
+  .details .btn { padding: 9px 18px; font-size: .9rem; }
+  .dots { display: flex; justify-content: center; gap: 10px; margin-top: 20px; }
+  .dots button { width: 12px; height: 12px; border-radius: 50%; border: 0; background: var(--line); cursor: pointer; padding: 0; }
+  .dots button.on { background: var(--accent); width: 30px; border-radius: 999px; }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .contact h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+  .links { display: grid; gap: 16px; }
+  .link { display: flex; align-items: center; gap: 16px; text-decoration: none; color: var(--ink); }
+  .link .badge { flex: 0 0 52px; height: 52px; }
+  .link small { display: block; color: var(--sea); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .75rem; }
+  .link span { font-weight: 700; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  .link:hover span { color: var(--accent); }
+
   footer { padding: 32px 0 48px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); }
 
+  @media (max-width: 860px) {
+    .skills { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .skills .col:nth-child(3) { padding-left: 0; border-left: 0; }
+    .slide { grid-template-columns: 1fr; }
+    .visual { min-height: 240px; }
+  }
   @media (max-width: 700px) {
     nav ul { gap: 14px; }
-    .about, .grid { grid-template-columns: 1fr; }
-    .hero { padding: 32px 0 44px; }
+    nav ul .hide-sm { display: none; }
+    .hero { padding: 24px 0 48px; grid-template-columns: 1fr; gap: 28px; }
+    .portrait { width: 240px; order: -1; justify-self: center; }
+    .about, .contact { grid-template-columns: 1fr; gap: 20px; }
+    .about .hello { text-align: left; }
+    .skills { grid-template-columns: 1fr; }
+    .skills .col { padding: 0; border-left: 0; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <nav>
+<nav>
+  <div class="wrap">
     <a class="name" href="#">Jen McDaniel</a>
     <ul>
       <li><a href="#about">About</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-  </nav>
+  </div>
+</nav>
 
+<div class="wrap">
   <header class="hero">
-    <div class="eyebrow">Data Analyst Portfolio</div>
-    <h1>The Once and Future Data Analyst</h1>
-    <p>I'm Jen. I work with SQL, Excel, Tableau and Python to find the story in the numbers, with a background in databases, reporting, call center operations and public broadcasting.</p>
-    <div class="buttons">
-      <a class="btn primary" href="#projects">See my work</a>
-      <a class="btn ghost" href="resume.pdf">View resume</a>
+    <div class="hero-text">
+      <div class="pill">Data Analyst Portfolio</div>
+      <h1>The <span class="red">Once</span> and <span class="teal">Future</span> <span style="white-space:nowrap">Data Analyst</span></h1>
+      <p>I'm Jen. I work with SQL, Excel, Tableau and Python to find the story in the numbers, with a background in databases, reporting, call center operations and public broadcasting.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn ghost" href="resume.pdf">View resume</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="ring"></div>
+      <img src="photo.png" alt="Photo of Jen McDaniel">
+      <div class="dot"></div>
     </div>
   </header>
 
   <section id="about">
+    <div class="pill">About <b>Me</b></div>
     <div class="about">
+      <h2 class="hello">Hello,<br>I'm <span class="red">Jen!</span></h2>
       <div>
-        <h2>About me</h2>
-        <p>My path into data started early: at a large public university I was the campus go-to for databases, training users and fixing structures and reports in Access, Oracle and SQL Server. I then spent almost ten years in university public broadcasting, working across TV and radio.</p>
-        <p>Today I'm a call center administrator, where I build the processes, documentation and reporting that keep a busy team running. I'm now focused on data analyst work and building projects that show what I can do.</p>
+        <p>My path into data started early: at a large public university I was the campus go-to for <strong class="hl">databases</strong>, training users and fixing structures and reports in Access, Oracle and SQL Server. I then spent almost <strong class="hl">ten years in university public broadcasting</strong>, working across TV and radio.</p>
+        <p>Today I'm a <strong class="hl">call center administrator</strong>, where I build the processes, documentation and reporting that keep a busy team running. I'm now focused on data analyst work and building projects that show what I can do.</p>
+        <div class="buttons">
+          <a class="btn primary" href="#projects">Projects</a>
+          <a class="btn ghost" href="resume.pdf">Download resume</a>
+        </div>
       </div>
-      <div>
-        <h3>Tools I use</h3>
-        <ul class="skills">
-          <li>SQL</li><li>Excel</li><li>Tableau</li><li>Python</li><li>CRM reporting</li><li>Process design</li>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="pill">Technical <b>Skills</b></div>
+    <div class="skills">
+      <div class="col">
+        <h3><span>Programming</span>Languages</h3>
+        <div class="skill"><div class="badge n">SQL</div>SQL</div>
+        <div class="skill"><div class="badge t">Py</div>Python</div>
+      </div>
+      <div class="col">
+        <h3><span>Data</span>Tools</h3>
+        <div class="skill"><div class="badge n">XL</div>Excel</div>
+        <div class="skill"><div class="badge t">DB</div>Access, Oracle &amp; SQL Server</div>
+        <div class="skill"><div class="badge r">CRM</div>CRM reporting</div>
+      </div>
+      <div class="col">
+        <h3><span>Data</span>Visualization</h3>
+        <div class="skill"><div class="badge t">Tb</div>Tableau</div>
+        <div class="skill"><div class="badge n">XL</div>Excel charts</div>
+      </div>
+      <div class="col">
+        <h3><span>Business</span>Skills</h3>
+        <ul>
+          <li>Process design</li>
+          <li>Documentation</li>
+          <li>Reporting</li>
+          <li>User training</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <p>A growing collection of analysis projects. Details and code are linked as each one is finished.</p>
-    <div class="grid">
-      <article class="card">
-        <span class="status">In progress</span>
-        <h3>Olympic Games analysis</h3>
-        <p>Exploring more than a century of Olympic results: which countries rise, which sports they win, and how that has changed.</p>
-        <div class="tags">Python · SQL</div>
-      </article>
-      <article class="card">
-        <span class="status">In progress</span>
-        <h3>Public media after CPB funding</h3>
-        <p>How stations in Texas, Louisiana, Arkansas and Oklahoma, including university-licensed stations, are affected by the loss of CPB funding.</p>
-        <div class="tags">Excel · SQL · Tableau · Python</div>
-      </article>
-      <article class="card">
-        <span class="status">Coming soon</span>
-        <h3>Marketing funnel &amp; lead sources</h3>
-        <p>Which lead sources turn into real customers, using the Olist marketing funnel dataset.</p>
-        <div class="tags">SQL · Tableau</div>
-      </article>
-      <article class="card">
-        <span class="status">Coming soon</span>
-        <h3>Call center performance</h3>
-        <p>Call volume, response times and outcomes, turned into a dashboard a team lead could use every day.</p>
-        <div class="tags">Excel · SQL · Tableau</div>
-      </article>
+  <section id="experience">
+    <div class="pill">Experience <b>Background</b></div>
+    <div class="timeline">
+      <div class="job">
+        <div class="badge r">3</div>
+        <div>
+          <span class="when">Now</span>
+          <h3>Call Center Administrator</h3>
+          <p>Build the processes, documentation and reporting that keep a busy call center team running.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="badge t">2</div>
+        <div>
+          <span class="when">Almost 10 years</span>
+          <h3>University Public Broadcasting</h3>
+          <p>Worked across TV and radio in a university public broadcasting department.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="badge n">1</div>
+        <div>
+          <span class="when">Where it started</span>
+          <h3>Database Support, Large Public University</h3>
+          <p>The campus go-to for databases: training users and fixing structures and reports in Access, Oracle and SQL Server.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <h2>Let's talk</h2>
-    <p>I'm open to data analyst roles and projects. The best way to reach me is LinkedIn or email.</p>
-    <div class="buttons">
-      <a class="btn primary" href="mailto:jen@jensmcdaniel.com">Email me</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/jen555">LinkedIn</a>
-      <a class="btn ghost" href="https://github.com/jenmcdaniel">GitHub</a>
+  <section id="projects">
+    <div class="slider-head">
+      <div>
+        <div class="pill">Notable <b>Projects</b></div>
+        <h2>What I'm working on</h2>
+      </div>
+      <div class="arrows">
+        <button type="button" data-dir="-1" aria-label="Previous project">&larr;</button>
+        <button type="button" data-dir="1" aria-label="Next project">&rarr;</button>
+      </div>
+    </div>
+
+    <div class="slider" id="slider">
+      <article class="slide">
+        <div class="visual">
+          <span class="note">Preview coming soon</span>
+          <div class="num">01</div>
+          <div class="ptitle">Olympic Games analysis</div>
+          <div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:85%"></i><i style="height:70%"></i><i style="height:95%"></i></div>
+        </div>
+        <div class="details">
+          <span class="status">In progress</span>
+          <h3>Olympic Games analysis</h3>
+          <p>Exploring more than a century of Olympic results: which countries rise, which sports they win, and how that has changed.</p>
+          <p class="meta"><b>Tools:</b> Python, SQL</p>
+          <div class="buttons">
+            <span class="btn soon">Code coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="visual">
+          <span class="note">Preview coming soon</span>
+          <div class="num">02</div>
+          <div class="ptitle">Public media after CPB funding</div>
+          <div class="bars"><i style="height:90%"></i><i style="height:78%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:35%"></i><i style="height:28%"></i></div>
+        </div>
+        <div class="details">
+          <span class="status">In progress</span>
+          <h3>Public media after CPB funding</h3>
+          <p>How stations in Texas, Louisiana, Arkansas and Oklahoma, including university-licensed stations, are affected by the loss of CPB funding.</p>
+          <p class="meta"><b>Tools:</b> Excel, SQL, Tableau, Python</p>
+          <div class="buttons">
+            <span class="btn soon">Dashboard coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="visual">
+          <span class="note">Preview coming soon</span>
+          <div class="num">03</div>
+          <div class="ptitle">Marketing funnel &amp; lead sources</div>
+          <div class="bars"><i style="height:100%"></i><i style="height:72%"></i><i style="height:50%"></i><i style="height:34%"></i><i style="height:22%"></i><i style="height:14%"></i></div>
+        </div>
+        <div class="details">
+          <span class="status">Coming soon</span>
+          <h3>Marketing funnel &amp; lead sources</h3>
+          <p>Which lead sources turn into real customers, using the Olist marketing funnel dataset.</p>
+          <p class="meta"><b>Tools:</b> SQL, Tableau</p>
+          <div class="buttons">
+            <span class="btn soon">Dashboard coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="visual">
+          <span class="note">Preview coming soon</span>
+          <div class="num">04</div>
+          <div class="ptitle">Call center performance</div>
+          <div class="bars"><i style="height:55%"></i><i style="height:80%"></i><i style="height:62%"></i><i style="height:88%"></i><i style="height:45%"></i><i style="height:70%"></i></div>
+        </div>
+        <div class="details">
+          <span class="status">Coming soon</span>
+          <h3>Call center performance</h3>
+          <p>Call volume, response times and outcomes, turned into a dashboard a team lead could use every day.</p>
+          <p class="meta"><b>Tools:</b> Excel, SQL, Tableau</p>
+          <div class="buttons">
+            <span class="btn soon">Dashboard coming soon</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <section id="contact">
+    <div class="pill">Contact <b>Info</b></div>
+    <div class="contact">
+      <h2>Let's <span class="red">connect</span> and <span class="teal">work together!</span></h2>
+      <div class="links">
+        <a class="link" href="mailto:jen@jensmcdaniel.com"><div class="badge r">@</div><div><small>Email</small><span>jen@jensmcdaniel.com</span></div></a>
+        <a class="link" href="https://www.linkedin.com/in/jen555"><div class="badge n">in</div><div><small>LinkedIn</small><span>linkedin.com/in/jen555</span></div></a>
+        <a class="link" href="https://github.com/jenmcdaniel"><div class="badge t">GH</div><div><small>GitHub</small><span>github.com/jenmcdaniel</span></div></a>
+      </div>
     </div>
   </section>
 
   <footer>© 2026 Jen McDaniel</footer>
 </div>
+
+<script>
+  // Project slider: arrows, dots and swipe (swipe works natively)
+  (function () {
+    var slider = document.getElementById('slider');
+    var dotsBox = document.getElementById('dots');
+    var slides = slider.querySelectorAll('.slide');
+    var dots = [];
+    slides.forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Go to project ' + (i + 1));
+      b.addEventListener('click', function () { go(i); });
+      dotsBox.appendChild(b);
+      dots.push(b);
+    });
+    function current() { return Math.round(slider.scrollLeft / (slider.clientWidth + 24)); }
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      slider.scrollTo({ left: slides[i].offsetLeft - slider.offsetLeft, behavior: 'smooth' });
+    }
+    function mark() { var c = current(); dots.forEach(function (d, i) { d.classList.toggle('on', i === c); }); }
+    document.querySelectorAll('.arrows button').forEach(function (b) {
+      b.addEventListener('click', function () { go(current() + Number(b.dataset.dir)); });
+    });
+    slider.addEventListener('scroll', function () { window.requestAnimationFrame(mark); });
+    mark();
+  })();
+</script>
 </body>
 </html>
